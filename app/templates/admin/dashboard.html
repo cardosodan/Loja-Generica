@@ -1,0 +1,34 @@
+{% extends 'admin/base.html' %}
+
+{% block titulo %}Dashboard{% endblock %}
+
+{% block conteudo %}
+  <div class="cabecalho-pagina">
+    <h1>Dashboard</h1>
+  </div>
+
+  <div class="cartoes-dashboard">
+    <div class="cartao-dashboard">
+      <div class="cartao-dashboard__numero">{{ total_produtos }}</div>
+      <div class="cartao-dashboard__legenda">Produtos/servicos cadastrados</div>
+    </div>
+    <div class="cartao-dashboard">
+      <div class="cartao-dashboard__numero">{{ total_disponiveis }}</div>
+      <div class="cartao-dashboard__legenda">Disponiveis (em estoque)</div>
+    </div>
+    <div class="cartao-dashboard">
+      <div class="cartao-dashboard__numero">{{ total_esgotados }}</div>
+      <div class="cartao-dashboard__legenda">Esgotados</div>
+    </div>
+    <div class="cartao-dashboard">
+      <div class="cartao-dashboard__numero">{{ total_pedidos_novos }}</div>
+      <div class="cartao-dashboard__legenda">Pedidos novos</div>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+    <a href="{{ url_for('admin.listar_pedidos') }}" class="botao botao--primario">Ver pedidos</a>
+    <a href="{{ url_for('admin.novo_produto') }}" class="botao botao--secundario">+ Novo produto/servico</a>
+    <a href="{{ url_for('admin.configuracoes') }}" class="botao botao--secundario">Editar textos e contato do site</a>
+  </div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'public/base.html' %}
+
+{% block titulo %}{{ config_site.nome_empresa }} - Contato{% endblock %}
+
+{% block conteudo %}
+  <section class="secao container">
+    <h1>Contato</h1>
+
+    <div class="info-contato">
+      <ul class="info-contato__lista">
+        {% if config_site.endereco %}
+          <li><strong>Endereco</strong>{{ config_site.endereco }}</li>
+        {% endif %}
+        {% if config_site.telefone %}
+          <li><strong>Telefone</strong><a href="tel:{{ config_site.telefone }}">{{ config_site.telefone }}</a></li>
+        {% endif %}
+        {% if config_site.whatsapp %}
+          <li>
+            <strong>WhatsApp</strong>
+            <a href="https://wa.me/{{ config_site.whatsapp }}" target="_blank" rel="noopener" class="botao botao--whatsapp botao--pequeno">
+              Chamar no WhatsApp
+            </a>
+          </li>
+        {% endif %}
+        {% if config_site.horario_funcionamento %}
+          <li><strong>Horario de funcionamento</strong><span style="white-space: pre-line;">{{ config_site.horario_funcionamento }}</span></li>
+        {% endif %}
+      </ul>
+
+      {% if config_site.mapa_embed_url %}
+        <div class="mapa-wrapper">
+          <iframe
+            src="{{ config_site.mapa_embed_url }}"
+            allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa de localizacao"></iframe>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}Painel administrativo{% endblock %} - {{ config_site.nome_empresa }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="admin-corpo">
+
+  <div class="admin-topo">
+    <span class="admin-topo__marca">{{ config_site.nome_empresa }} &middot; Painel administrativo</span>
+    <a href="{{ url_for('public.inicio') }}" target="_blank" rel="noopener">Ver site &#8599;</a>
+  </div>
+
+  <div class="admin-layout">
+    <nav class="admin-nav">
+      <a href="{{ url_for('admin.dashboard') }}" class="{{ 'ativo' if request.endpoint == 'admin.dashboard' else '' }}">Dashboard</a>
+      <a href="{{ url_for('admin.listar_produtos') }}" class="{{ 'ativo' if request.endpoint and request.endpoint.startswith('admin.') and 'produto' in request.endpoint else '' }}">Produtos</a>
+      <a href="{{ url_for('admin.listar_pedidos') }}" class="{{ 'ativo' if request.endpoint and request.endpoint.startswith('admin.') and 'pedido' in request.endpoint else '' }}">
+        Pedidos
+        {% if total_pedidos_novos_nav %}<span class="badge-contagem">{{ total_pedidos_novos_nav }}</span>{% endif %}
+      </a>
+      <a href="{{ url_for('admin.configuracoes') }}" class="{{ 'ativo' if request.endpoint == 'admin.configuracoes' else '' }}">Configuracoes do site</a>
+      <a href="{{ url_for('admin.trocar_senha') }}" class="{{ 'ativo' if request.endpoint == 'admin.trocar_senha' else '' }}">Trocar senha</a>
+      <a href="{{ url_for('auth.logout') }}">Sair</a>
+    </nav>
+
+    <div class="admin-conteudo">
+      {% include '_mensagens.html' %}
+      {% block conteudo %}{% endblock %}
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

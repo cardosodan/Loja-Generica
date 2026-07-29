@@ -1,0 +1,105 @@
+{% extends 'public/base.html' %}
+
+{% block titulo %}{{ config_site.nome_empresa }} - Finalizar pedido{% endblock %}
+
+{% block conteudo %}
+  <section class="secao container">
+    <h1>Finalizar pedido</h1>
+
+    <div class="layout-checkout">
+      <div class="painel painel--largo">
+        <form method="POST" novalidate>
+          {{ form.hidden_tag() }}
+
+          <h2>Dados para entrega</h2>
+
+          <div class="grupo-campo">
+            {{ form.nome.label }}
+            {{ form.nome(autofocus=true) }}
+            {% for erro in form.nome.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+          </div>
+
+          <div class="grupo-campo">
+            {{ form.telefone.label }}
+            {{ form.telefone(placeholder="(11) 98888-7777", **{"data-mascara": "telefone"}) }}
+            {% for erro in form.telefone.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+          </div>
+
+          <div class="grupo-campo">
+            {{ form.cep.label }}
+            {{ form.cep(placeholder="00000-000", **{"data-mascara": "cep"}) }}
+            <div class="texto-ajuda">Se souber o CEP, ajuda a gente a achar o endereco certinho no mapa.</div>
+            {% for erro in form.cep.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+          </div>
+
+          <div class="grupo-campo-duplo">
+            <div class="grupo-campo">
+              {{ form.endereco.label }}
+              {{ form.endereco() }}
+              {% for erro in form.endereco.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+            </div>
+
+            <div class="grupo-campo">
+              {{ form.numero.label }}
+              {{ form.numero(placeholder="Ex: 123") }}
+              {% for erro in form.numero.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+            </div>
+          </div>
+
+          <div class="grupo-campo">
+            {{ form.bairro.label }}
+            {{ form.bairro() }}
+            {% for erro in form.bairro.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+          </div>
+
+          <div class="grupo-campo">
+            {{ form.complemento.label }}
+            {{ form.complemento() }}
+            {% for erro in form.complemento.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+          </div>
+
+          <hr>
+          <h2>Pagamento</h2>
+
+          <div class="grupo-campo">
+            {{ form.forma_pagamento.label }}
+            {{ form.forma_pagamento(id="campo-forma-pagamento") }}
+            {% for erro in form.forma_pagamento.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+          </div>
+
+          <div class="grupo-campo" id="grupo-troco" style="display:none;">
+            {{ form.troco_para.label }}
+            {{ form.troco_para(placeholder="Ex: troco para R$ 50, ou \"nao precisa\"") }}
+            {% for erro in form.troco_para.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+          </div>
+
+          <hr>
+
+          <div class="grupo-campo">
+            {{ form.observacoes.label }}
+            {{ form.observacoes() }}
+            {% for erro in form.observacoes.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+          </div>
+
+          {{ form.submit(class="botao botao--primario botao--bloco") }}
+        </form>
+      </div>
+
+      <aside class="resumo-pedido">
+        <h2>Resumo do pedido</h2>
+        <ul class="resumo-pedido__lista">
+          {% for item in itens %}
+            <li>
+              <span>{{ item.quantidade }}x {{ item.produto.nome }}</span>
+              <span>{{ item.subtotal|moeda }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+        <div class="resumo-pedido__total">
+          <span>Total</span>
+          <span>{{ total|moeda }}</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+{% endblock %}

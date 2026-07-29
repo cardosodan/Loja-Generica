@@ -1,0 +1,30 @@
+{% extends 'public/base.html' %}
+
+{% block titulo %}{{ config_site.nome_empresa }} - Inicio{% endblock %}
+
+{% block conteudo %}
+  <section class="hero">
+    <img
+      src="{% if config_site.banner %}{{ url_for('static', filename='uploads/site/' + config_site.banner) }}{% else %}{{ url_for('static', filename='img/banner-padrao.svg') }}{% endif %}"
+      alt="Banner {{ config_site.nome_empresa }}"
+      class="hero__imagem">
+
+    <div class="container hero__conteudo">
+      <h1>{{ config_site.nome_empresa }}</h1>
+      {% if config_site.descricao_curta %}
+        <p>{{ config_site.descricao_curta }}</p>
+      {% endif %}
+
+      <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+        {% if config_site.whatsapp %}
+          <a href="https://wa.me/{{ config_site.whatsapp }}" target="_blank" rel="noopener" class="botao botao--whatsapp">
+            Falar no WhatsApp
+          </a>
+        {% endif %}
+        <a href="{{ url_for('public.produtos') }}" class="botao botao--secundario">
+          Ver produtos e servicos
+        </a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,33 @@
+# Ambiente virtual
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Variaveis de ambiente (contem segredos, nunca versionar)
+.env
+
+# Banco de dados local
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Uploads de imagens enviados pelo painel (conteudo especifico de cada cliente)
+app/static/uploads/produtos/*
+app/static/uploads/site/*
+!app/static/uploads/produtos/.gitkeep
+!app/static/uploads/site/.gitkeep
+
+# Backups do banco
+backups/*.db
+!backups/.gitkeep
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs locais
+*.log

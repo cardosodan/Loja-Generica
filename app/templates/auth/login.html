@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login administrativo - {{ config_site.nome_empresa }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="pagina-login">
+    <div class="cartao-login">
+      <img
+        src="{% if config_site.logo %}{{ url_for('static', filename='uploads/site/' + config_site.logo) }}{% else %}{{ url_for('static', filename='img/logo-padrao.svg') }}{% endif %}"
+        alt="Logo" class="cartao-login__logo">
+      <h1>Painel administrativo</h1>
+
+      {% include '_mensagens.html' %}
+
+      <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="grupo-campo">
+          {{ form.username.label }}
+          {{ form.username(autofocus=true, autocomplete="username") }}
+          {% for erro in form.username.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+        </div>
+
+        <div class="grupo-campo">
+          {{ form.password.label }}
+          {{ form.password(autocomplete="current-password") }}
+          {% for erro in form.password.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+        </div>
+
+        {{ form.submit(class="botao botao--primario botao--bloco") }}
+      </form>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,144 @@
+{% extends 'admin/base.html' %}
+
+{% block titulo %}Configuracoes do site{% endblock %}
+
+{% block conteudo %}
+  <div class="cabecalho-pagina">
+    <h1>Configuracoes do site</h1>
+  </div>
+
+  <div class="painel painel--largo">
+    <form method="POST" enctype="multipart/form-data" novalidate>
+      {{ form.hidden_tag() }}
+
+      <h2>Identidade</h2>
+
+      <div class="grupo-campo">
+        {{ form.nome_empresa.label }}
+        {{ form.nome_empresa() }}
+        {% for erro in form.nome_empresa.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+      </div>
+
+      <div class="grupo-campo">
+        {{ form.logo.label }}
+        {% if config.logo %}
+          <img src="{{ url_for('static', filename='uploads/site/' + config.logo) }}" alt="Logo atual" class="imagem-atual">
+        {% endif %}
+        <img id="preview-logo" src="" alt="" class="imagem-atual" style="display:none;">
+        {{ form.logo(data_preview="preview-logo") }}
+        <div class="texto-ajuda">Recomendado: imagem quadrada. Formatos: png, jpg, jpeg, webp, gif. Ate 5MB.</div>
+        {% for erro in form.logo.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+      </div>
+
+      <div class="grupo-campo">
+        {{ form.banner.label }}
+        {% if config.banner %}
+          <img src="{{ url_for('static', filename='uploads/site/' + config.banner) }}" alt="Banner atual" class="imagem-atual">
+        {% endif %}
+        <img id="preview-banner" src="" alt="" class="imagem-atual" style="display:none;">
+        {{ form.banner(data_preview="preview-banner") }}
+        <div class="texto-ajuda">Recomendado: imagem larga (ex: 1200x500px). Ate 5MB.</div>
+        {% for erro in form.banner.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+      </div>
+
+      <hr>
+      <h2>Pagina inicial e "Sobre"</h2>
+
+      <div class="grupo-campo">
+        {{ form.descricao_curta.label }}
+        {{ form.descricao_curta() }}
+        <div class="texto-ajuda">Frase curta exibida em destaque na pagina inicial.</div>
+        {% for erro in form.descricao_curta.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+      </div>
+
+      <div class="grupo-campo">
+        {{ form.texto_sobre.label }}
+        {{ form.texto_sobre() }}
+        {% for erro in form.texto_sobre.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+      </div>
+
+      <hr>
+      <h2>Contato</h2>
+
+      <div class="grupo-campo">
+        {{ form.endereco.label }}
+        {{ form.endereco() }}
+        {% for erro in form.endereco.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+      </div>
+
+      <div class="grupo-campo">
+        {{ form.telefone.label }}
+        {{ form.telefone() }}
+        {% for erro in form.telefone.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+      </div>
+
+      <div class="grupo-campo">
+        {{ form.whatsapp.label }}
+        {{ form.whatsapp() }}
+        {% for erro in form.whatsapp.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+      </div>
+
+      <div class="grupo-campo">
+        {{ form.horario_funcionamento.label }}
+        {{ form.horario_funcionamento() }}
+        {% for erro in form.horario_funcionamento.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+      </div>
+
+      <div class="grupo-campo">
+        {{ form.mapa_embed_url.label }}
+        {{ form.mapa_embed_url() }}
+        <div class="texto-ajuda">
+          No Google Maps: abra o local &rarr; Compartilhar &rarr; Incorporar um mapa &rarr; copie apenas a URL que esta dentro de src="...".
+        </div>
+        {% for erro in form.mapa_embed_url.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+      </div>
+
+      <hr>
+      <h2>Pedidos</h2>
+
+      <div class="grupo-campo">
+        {{ form.email_pedidos.label }}
+        {{ form.email_pedidos(type="email", placeholder="loja@exemplo.com") }}
+        <div class="texto-ajuda">
+          Sempre que um cliente finalizar um pedido no site, um aviso com todos os
+          detalhes (entrega, pagamento e itens) e enviado para este e-mail. Deixe em
+          branco para nao receber avisos por e-mail -- os pedidos continuam sempre
+          visiveis em Admin &gt; Pedidos.
+        </div>
+        {% for erro in form.email_pedidos.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+      </div>
+
+      <div class="grupo-campo">
+        {{ form.whatsapp_entregador_padrao.label }}
+        {{ form.whatsapp_entregador_padrao(placeholder="(11) 98888-7777", **{"data-mascara": "telefone"}) }}
+        <div class="texto-ajuda">
+          Se voce sempre usa o mesmo entregador, esse numero ja vem preenchido
+          na tela de cada pedido (em "Enviar para o entregador") -- ainda da
+          pra trocar por outro numero ali, pedido a pedido. Deixe em branco
+          se isso variar.
+        </div>
+        {% for erro in form.whatsapp_entregador_padrao.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+      </div>
+
+      <hr>
+      <h2>Cores do site (opcional)</h2>
+      <p class="texto-ajuda">
+        Deixe em branco para usar as cores padrao definidas em app/static/css/style.css.
+      </p>
+
+      <div class="grupo-campo">
+        {{ form.cor_primaria.label }}
+        {{ form.cor_primaria(type="text", placeholder="#1a73e8") }}
+        {% for erro in form.cor_primaria.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+      </div>
+
+      <div class="grupo-campo">
+        {{ form.cor_secundaria.label }}
+        {{ form.cor_secundaria(type="text", placeholder="#ff9800") }}
+        {% for erro in form.cor_secundaria.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+      </div>
+
+      {{ form.submit(class="botao botao--primario") }}
+    </form>
+  </div>
+{% endblock %}

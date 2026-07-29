@@ -1,0 +1,66 @@
+{% extends 'admin/base.html' %}
+
+{% block titulo %}Pedidos{% endblock %}
+
+{% block conteudo %}
+  <div class="cabecalho-pagina">
+    <h1>Pedidos</h1>
+  </div>
+
+  {% if pedidos %}
+    <div class="tabela-wrapper">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Data</th>
+            <th>Cliente</th>
+            <th>Telefone</th>
+            <th>Pagamento</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Acoes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for pedido in pedidos %}
+            <tr>
+              <td>#{{ pedido.id }}</td>
+              <td>{{ pedido.criado_em.strftime('%d/%m/%Y %H:%M') }}</td>
+              <td>{{ pedido.nome_cliente }}</td>
+              <td>{{ pedido.telefone_cliente }}</td>
+              <td>{{ pedido.forma_pagamento_label() }}</td>
+              <td>{{ pedido.total_formatado() }}</td>
+              <td>
+                {% if pedido.status == 'novo' %}
+                  <span class="selo selo--esgotado">Novo</span>
+                {% else %}
+                  <span class="selo selo--disponivel">Concluido</span>
+                {% endif %}
+              </td>
+              <td>
+                <div class="acoes-tabela">
+                  {% if pedido.telefone_whatsapp_link() %}
+                    <a href="{{ pedido.telefone_whatsapp_link() }}" target="_blank" rel="noopener" class="botao botao--whatsapp botao--pequeno">WhatsApp</a>
+                  {% endif %}
+                  {% if pedido.telefone_ligar_link() %}
+                    <a href="{{ pedido.telefone_ligar_link() }}" class="botao botao--secundario botao--pequeno">Ligar</a>
+                  {% endif %}
+                  <a href="{{ url_for('admin.detalhe_pedido', pedido_id=pedido.id) }}" class="botao botao--secundario botao--pequeno">Ver</a>
+                  <form method="POST" class="form-inline" action="{{ url_for('admin.marcar_pedido_atendido', pedido_id=pedido.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="botao botao--secundario botao--pequeno">
+                      {{ 'Marcar novo' if pedido.status == 'concluido' else 'Marcar concluido' }}
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>Nenhum pedido recebido ainda.</p>
+  {% endif %}
+{% endblock %}

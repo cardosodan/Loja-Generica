@@ -1,0 +1,12 @@
+{% extends 'public/base.html' %}
+
+{% block titulo %}{{ config_site.nome_empresa }} - Sobre{% endblock %}
+
+{% block conteudo %}
+  <section class="secao container">
+    <h1>Sobre {{ config_site.nome_empresa }}</h1>
+    <div style="max-width: 760px; white-space: pre-line;">
+      {{ config_site.texto_sobre or 'Em breve, informacoes sobre a empresa.' }}
+    </div>
+  </section>
+{% endblock %}

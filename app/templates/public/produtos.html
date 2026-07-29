@@ -1,0 +1,51 @@
+{% extends 'public/base.html' %}
+
+{% block titulo %}{{ config_site.nome_empresa }} - Produtos e Servicos{% endblock %}
+
+{% block conteudo %}
+  <section class="secao container">
+    <h1>Produtos e Servicos</h1>
+
+    {% if produtos %}
+      <div class="grade-produtos">
+        {% for produto in produtos %}
+          <article class="cartao-produto">
+            <img
+              src="{% if produto.imagem %}{{ url_for('static', filename='uploads/produtos/' + produto.imagem) }}{% else %}{{ url_for('static', filename='img/produto-sem-foto.svg') }}{% endif %}"
+              alt="{{ produto.nome }}"
+              class="cartao-produto__imagem">
+
+            <div class="cartao-produto__corpo">
+              <h2 class="cartao-produto__nome">{{ produto.nome }}</h2>
+
+              {% if produto.descricao %}
+                <p class="cartao-produto__descricao">{{ produto.descricao }}</p>
+              {% endif %}
+
+              <div class="cartao-produto__rodape">
+                <span class="cartao-produto__preco">{{ produto.preco_formatado() }}</span>
+                {% if produto.disponivel %}
+                  <span class="selo selo--disponivel">Em estoque</span>
+                {% else %}
+                  <span class="selo selo--esgotado">Esgotado</span>
+                {% endif %}
+              </div>
+
+              {% if produto.disponivel %}
+                <form method="POST" class="form-adicionar-carrinho"
+                      action="{{ url_for('public.adicionar_ao_carrinho', produto_id=produto.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <input type="number" name="quantidade" value="1" min="1" max="99"
+                         class="campo-quantidade" aria-label="Quantidade">
+                  <button type="submit" class="botao botao--primario botao--bloco">Adicionar ao carrinho</button>
+                </form>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>Nenhum produto cadastrado ainda.</p>
+    {% endif %}
+  </section>
+{% endblock %}

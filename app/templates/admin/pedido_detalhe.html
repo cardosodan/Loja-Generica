@@ -1,0 +1,96 @@
+{% extends 'admin/base.html' %}
+
+{% block titulo %}Pedido #{{ pedido.id }}{% endblock %}
+
+{% block conteudo %}
+  <div class="cabecalho-pagina">
+    <h1>Pedido #{{ pedido.id }}</h1>
+    <a href="{{ url_for('admin.listar_pedidos') }}" class="botao botao--secundario">&larr; Voltar para a lista</a>
+  </div>
+
+  <div class="painel painel--largo">
+    <p class="texto-ajuda">Recebido em {{ pedido.criado_em.strftime('%d/%m/%Y as %H:%M') }}</p>
+
+    <h2>Cliente e entrega</h2>
+    <p>
+      <strong>Nome:</strong> {{ pedido.nome_cliente }}<br>
+      <strong>Telefone:</strong> {{ pedido.telefone_cliente }}
+      {% if pedido.telefone_whatsapp_link() %}
+        <a href="{{ pedido.telefone_whatsapp_link() }}" target="_blank" rel="noopener" class="botao botao--whatsapp botao--pequeno">WhatsApp</a>
+      {% endif %}
+      {% if pedido.telefone_ligar_link() %}
+        <a href="{{ pedido.telefone_ligar_link() }}" class="botao botao--secundario botao--pequeno">Ligar</a>
+      {% endif %}
+      <br>
+      {% if pedido.cep %}<strong>CEP:</strong> {{ pedido.cep }}<br>{% endif %}
+      <strong>Endereco:</strong> {{ pedido.endereco }}, {{ pedido.numero }} - {{ pedido.bairro }}
+      <a href="{{ pedido.google_maps_link() }}" target="_blank" rel="noopener" class="botao botao--secundario botao--pequeno">Ver no Google Maps</a>
+      <br>
+      {% if pedido.complemento %}<strong>Complemento:</strong> {{ pedido.complemento }}<br>{% endif %}
+    </p>
+
+    <h2>Pagamento</h2>
+    <p>
+      <strong>Forma:</strong> {{ pedido.forma_pagamento_label() }}<br>
+      {% if pedido.troco_para %}<strong>Troco para:</strong> {{ pedido.troco_para }}<br>{% endif %}
+    </p>
+
+    {% if pedido.observacoes %}
+      <h2>Observacoes do cliente</h2>
+      <p>{{ pedido.observacoes }}</p>
+    {% endif %}
+
+    <h2>Itens do pedido</h2>
+    <div class="tabela-wrapper">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Preco unitario</th>
+            <th>Quantidade</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in pedido.itens %}
+            <tr>
+              <td>{{ item.nome_produto }}</td>
+              <td>{{ item.preco_unitario_formatado() }}</td>
+              <td>{{ item.quantidade }}</td>
+              <td>{{ item.subtotal_formatado() }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="resumo-pedido__total">
+      <span>Total</span>
+      <span>{{ pedido.total_formatado() }}</span>
+    </div>
+
+    <hr>
+    <h2>Enviar para o entregador</h2>
+    <p class="texto-ajuda">
+      Digite o WhatsApp de quem vai entregar e mande o pedido inteiro pronto
+      (endereco, pagamento e itens) numa mensagem so.
+    </p>
+    <div class="grupo-campo" style="max-width:320px;">
+      <label for="numero-entregador">Numero do entregador</label>
+      <input type="text" id="numero-entregador" placeholder="(11) 98888-7777"
+             data-mascara="telefone"
+             value="{{ config_site.whatsapp_entregador_padrao or '' }}">
+    </div>
+    <button type="button" id="btn-enviar-entregador" class="botao botao--whatsapp">Enviar pedido no WhatsApp</button>
+    <script>
+      window.MENSAGEM_ENTREGADOR = {{ pedido.mensagem_para_entregador()|tojson }};
+    </script>
+
+    <form method="POST" style="margin-top:1.25rem;" action="{{ url_for('admin.marcar_pedido_atendido', pedido_id=pedido.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="botao botao--primario">
+        {{ 'Marcar como novo' if pedido.status == 'concluido' else 'Marcar como concluido' }}
+      </button>
+    </form>
+  </div>
+{% endblock %}

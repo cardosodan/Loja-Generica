@@ -1,0 +1,33 @@
+# ==========================================================================
+# Exemplo de arquivo systemd para rodar o Flask/Gunicorn como servico,
+# reiniciando automaticamente se o processo cair ou o servidor reiniciar.
+#
+# Como usar:
+#   1. Troque "seu_usuario" pelo usuario do sistema que vai rodar a app
+#      (nunca use "root" para isso).
+#   2. Troque "/caminho/do/projeto" pelo caminho real no VPS.
+#   3. Copie este arquivo para /etc/systemd/system/loja-generica.service
+#   4. Recarregue o systemd: sudo systemctl daemon-reload
+#   5. Ative no boot: sudo systemctl enable loja-generica
+#   6. Inicie o servico: sudo systemctl start loja-generica
+#   7. Veja o status: sudo systemctl status loja-generica
+#   8. Veja os logs: sudo journalctl -u loja-generica -f
+# ==========================================================================
+
+[Unit]
+Description=Loja Generica (Flask + Gunicorn)
+After=network.target
+
+[Service]
+User=seu_usuario
+Group=seu_usuario
+WorkingDirectory=/caminho/do/projeto
+EnvironmentFile=/caminho/do/projeto/.env
+ExecStart=/caminho/do/projeto/venv/bin/gunicorn -c gunicorn.conf.py wsgi:app
+
+# Reinicia automaticamente se o processo cair
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

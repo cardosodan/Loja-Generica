@@ -1,0 +1,35 @@
+{% extends 'admin/base.html' %}
+
+{% block titulo %}Trocar senha{% endblock %}
+
+{% block conteudo %}
+  <div class="cabecalho-pagina">
+    <h1>Trocar senha</h1>
+  </div>
+
+  <div class="painel">
+    <form method="POST" novalidate>
+      {{ form.hidden_tag() }}
+
+      <div class="grupo-campo">
+        {{ form.senha_atual.label }}
+        {{ form.senha_atual(autocomplete="current-password") }}
+        {% for erro in form.senha_atual.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+      </div>
+
+      <div class="grupo-campo">
+        {{ form.nova_senha.label }}
+        {{ form.nova_senha(autocomplete="new-password") }}
+        {% for erro in form.nova_senha.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+      </div>
+
+      <div class="grupo-campo">
+        {{ form.confirmar_senha.label }}
+        {{ form.confirmar_senha(autocomplete="new-password") }}
+        {% for erro in form.confirmar_senha.errors %}<div class="erro-campo">{{ erro }}</div>{% endfor %}
+      </div>
+
+      {{ form.submit(class="botao botao--primario") }}
+    </form>
+  </div>
+{% endblock %}
